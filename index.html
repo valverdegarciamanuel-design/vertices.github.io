@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vértice — Diseño y desarrollo web</title>
+  <meta name="description" content="Estudio independiente de diseño y desarrollo web. Sitios rápidos, claros y pensados para convertir visitas en clientes.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141311'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23f4f1ea' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("vertice-theme");
+        if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Vértice, inicio">Vértice<span>®</span></a>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span aria-hidden="true">☾</span></button>
+        <a class="btn btn-dark" href="#contacto">Hablemos</a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+          <span class="sr-only">Abrir menú</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot"></span>Estudio independiente · Plazas abiertas</p>
+          <h1 class="reveal">Webs que se ven bien.<br>Y <em>venden</em> mejor.</h1>
+          <p class="lead reveal">Diseño y desarrollo sitios rápidos, claros y pensados para convertir visitas en clientes. Sin plantillas genéricas ni intermediarios.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-accent" href="#contacto">Cuéntame tu proyecto <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="#trabajos">Ver trabajos</a>
+          </div>
+          <p class="hero-note reveal"><strong>página exprés 40 €</strong> · webs desde 390 € · sin cuotas</p>
+          <dl class="stats reveal">
+            <div><dt>Proyectos</dt><dd data-count="42">42</dd></div>
+            <div><dt>Lighthouse</dt><dd data-count="98">98</dd></div>
+            <div><dt>Días de entrega</dt><dd data-count="7">7</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="orb" id="orb">
+            <canvas id="vertexCanvas" role="img" aria-label="Nube de puntos 3D interactiva: pasa el cursor por los puntos para ver las capacidades del estudio"></canvas>
+            <div class="orb-label" id="orbLabel" aria-hidden="true"><strong></strong><span></span></div>
+            <div class="orb-hint" id="orbHint"><span class="dot"></span>Pasa el cursor por los puntos</div>
+            <div class="float-card fc-1"><strong>24 h</strong><span>respuesta media</span></div>
+            <div class="float-card fc-2"><strong>+38%</strong><span>conversión</span></div>
+            <div class="sticker" id="heroSticker" title="Arrastra el sello" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <path id="stickerPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+                </defs>
+                <text><textPath href="#stickerPath">DISEÑO QUE CONVIERTE · DESDE 390 € ·</textPath></text>
+              </svg>
+              <span class="sticker-core">✳</span>
+            </div>
+            <ul class="sr-only">
+              <li>Diseño a medida</li><li>Rendimiento 98+</li><li>SEO técnico</li>
+              <li>Responsive real</li><li>Accesibilidad AA</li><li>Código limpio</li>
+              <li>Animación sutil</li><li>Entrega en 7 días</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Diseño web</span><b>✳</b><span>Desarrollo</span><b>✳</b><span>SEO técnico</span><b>✳</b>
+        <span>E-commerce</span><b>✳</b><span>Branding</span><b>✳</b><span>Optimización</span><b>✳</b>
+        <span>Diseño web</span><b>✳</b><span>Desarrollo</span><b>✳</b><span>SEO técnico</span><b>✳</b>
+        <span>E-commerce</span><b>✳</b><span>Branding</span><b>✳</b><span>Optimización</span><b>✳</b>
+      </div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker reveal">01 — Servicios</p>
+          <h2 class="reveal">Todo lo que una web<br>necesita para <em>trabajar</em>.</h2>
+          <p class="section-sub reveal">Del primer boceto al último píxel. Una sola persona, cero teléfono roto.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <span class="num">01</span>
+            <div><h3>Webs corporativas</h3><p>Tu empresa, explicada con claridad. Estructura, contenido y diseño a la altura de lo que haces.</p></div>
+            <span class="svc-arrow">↗</span>
+          </article>
+          <article class="service reveal">
+            <span class="num">02</span>
+            <div><h3>Tiendas online</h3><p>E-commerce rápido y fácil de gestionar. Fichas que venden, checkout que no estorba.</p></div>
+            <span class="svc-arrow">↗</span>
+          </article>
+          <article class="service reveal">
+            <span class="num">03</span>
+            <div><h3>Landing pages</h3><p>Una página, un objetivo. Diseño orientado a que el visitante haga exactamente lo que buscas.</p></div>
+            <span class="svc-arrow">↗</span>
+          </article>
+          <article class="service reveal">
+            <span class="num">04</span>
+            <div><h3>Rediseño y velocidad</h3><p>Tu web actual, más rápida, más clara y más moderna. Sin empezar de cero.</p></div>
+            <span class="svc-arrow">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFIESTO -->
+    <section class="manifesto">
+      <div class="wrap">
+        <span class="manifesto-star" aria-hidden="true">✳</span>
+        <p class="reveal">Una web no es un folleto.<br>Es tu mejor <em>comercial</em>: trabaja 24/7, no cobra comisiones y nunca tiene un mal día.</p>
+        <div class="manifesto-foot reveal">
+          <span>Menos ruido. Más clientes.</span>
+          <a href="#contacto">Hablemos ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUESINA TIPOGRÁFICA -->
+    <div class="big-marquee" aria-hidden="true">
+      <div class="big-track">
+        <span>Creatividad</span><b>✳</b><span>Código</span><b>✳</b><span>Resultados</span><b>✳</b>
+        <span>Creatividad</span><b>✳</b><span>Código</span><b>✳</b><span>Resultados</span><b>✳</b>
+      </div>
+    </div>
+
+    <!-- TRABAJOS -->
+    <section class="section section-alt" id="trabajos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker reveal">02 — Trabajos seleccionados</p>
+          <h2 class="reveal">Menos adornos.<br>Más <em>resultados</em>.</h2>
+        </div>
+
+        <div class="work-grid">
+          <article class="work reveal">
+            <div class="thumb thumb-a">
+              <div class="thumb-ui"><div class="t-nav"></div><div class="t-hero"></div><div class="t-rows"><i></i><i></i></div></div>
+            </div>
+            <div class="work-meta">
+              <span>Clínica dental · Web + reservas</span><span class="result">+38% citas</span>
+            </div>
+            <h3>Clínica Aura</h3>
+            <p>Reserva online integrada y una web que transmite confianza desde el primer scroll.</p>
+          </article>
+
+          <article class="work reveal">
+            <div class="thumb thumb-b">
+              <div class="thumb-ui"><div class="t-nav"></div><div class="t-hero t-hero-b"></div><div class="t-rows"><i></i><i></i></div></div>
+            </div>
+            <div class="work-meta">
+              <span>Estudio de arquitectura · Portfolio</span><span class="result">1,2 s carga</span>
+            </div>
+            <h3>Norte Arquitectos</h3>
+            <p>Portfolio editorial con galería a pantalla completa y carga instantánea.</p>
+          </article>
+
+          <article class="work reveal">
+            <div class="thumb thumb-c">
+              <div class="thumb-ui"><div class="t-nav"></div><div class="t-hero t-hero-c"></div><div class="t-rows"><i></i><i></i></div></div>
+            </div>
+            <div class="work-meta">
+              <span>Tienda de café · E-commerce</span><span class="result">×2,4 ventas</span>
+            </div>
+            <h3>Raíz Café</h3>
+            <p>Tienda con suscripciones, envío gratis y un checkout de dos pasos.</p>
+          </article>
+        </div>
+
+        <div class="compare reveal">
+          <div class="compare-head">
+            <p class="kicker">Comparador visual</p>
+            <h3>Arrastra y compara.</h3>
+            <p class="section-sub">Ejemplo ilustrativo: la misma idea antes y después de trabajar el diseño y la estructura.</p>
+          </div>
+          <div class="compare-stage" id="compareStage">
+            <div class="compare-panel compare-after">
+              <div class="mock mock-after">
+                <div class="mock-nav"><span>VÉRTICE</span><span>Servicios · Trabajos · Contacto</span></div>
+                <div class="mock-body">
+                  <p class="mock-kicker">ESTUDIO INDEPENDIENTE</p>
+                  <h4>Webs que venden mejor.</h4>
+                  <p class="mock-copy">Diseño claro, rápido y pensado para convertir visitas en clientes.</p>
+                  <span class="mock-btn">Hablemos ↗</span>
+                </div>
+              </div>
+              <span class="compare-tag tag-after">DESPUÉS</span>
+            </div>
+            <div class="compare-panel compare-before">
+              <div class="mock mock-before">
+                <div class="mock-nav"><span>inicio</span><span>servicios | contacto</span></div>
+                <div class="mock-body">
+                  <h4>Bienvenido a nuestra web</h4>
+                  <p class="mock-copy">Ofrecemos servicios de diseño y desarrollo para su empresa.</p>
+                  <span class="mock-btn">Más información</span>
+                </div>
+              </div>
+              <span class="compare-tag tag-before">ANTES</span>
+            </div>
+            <div class="compare-handle" aria-hidden="true"><span>⇄</span></div>
+            <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section" id="proceso">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker reveal">03 — Proceso</p>
+          <h2 class="reveal">Claro, rápido<br>y <em>sin sorpresas</em>.</h2>
+        </div>
+
+        <div class="process">
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Briefing</h3>
+            <p>Hablamos 30 minutos. Objetivo, público y referencia. Te digo qué haría y cuánto cuesta.</p>
+            <span class="step-time">Día 1</span>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Diseño</h3>
+            <p>Propuesta visual y estructura de contenido. Revisamos juntos antes de escribir una línea de código.</p>
+            <span class="step-time">Días 2–3</span>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Desarrollo</h3>
+            <p>Construcción responsive, accesible y optimizada. Ves el avance en una URL de pruebas.</p>
+            <span class="step-time">Días 4–6</span>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">04</span>
+            <h3>Lanzamiento</h3>
+            <p>Dominio, analítica y formación básica para que puedas editar sin depender de nadie.</p>
+            <span class="step-time">Día 7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="band">
+      <div class="wrap band-grid">
+        <div class="band-item reveal"><strong data-count="42">42</strong><span>proyectos lanzados</span></div>
+        <div class="band-item reveal"><strong data-count="98">98</strong><span>media en Lighthouse</span></div>
+        <div class="band-item reveal"><strong data-count="100">100</strong><span>% código propio</span></div>
+        <div class="band-item reveal"><strong data-count="7">7</strong><span>días de entrega</span></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="section" id="testimonios">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker reveal">04 — Testimonios</p>
+          <h2 class="reveal">Lo que dicen<br>quienes ya <em>están</em>.</h2>
+        </div>
+
+        <div class="quotes">
+          <figure class="quote reveal">
+            <blockquote>“Pasamos de una web que nadie entendía a reservar citas solas. En dos meses, la agenda se llenó.”</blockquote>
+            <figcaption><span class="avatar">MA</span><div><strong>Marta Alonso</strong><span>Clínica Aura</span></div></figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <blockquote>“Rápido, claro y sin mil reuniones. El portfolio quedó mejor de lo que imaginaba y carga al instante.”</blockquote>
+            <figcaption><span class="avatar">JR</span><div><strong>Javier Ríos</strong><span>Norte Arquitectos</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="section section-alt" id="precios">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="launch-sticker">Precios de lanzamiento</span>
+          <p class="kicker reveal">05 — Precios</p>
+          <h2 class="reveal">Precio fijo.<br>Cero <em>letra pequeña</em>.</h2>
+          <p class="section-sub reveal">Pago 50% al empezar y 50% al entregar. La página exprés se paga completa al empezar. IVA incluido, sin cuotas ni permanencia.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card reveal">
+            <p class="tier">Landing</p>
+            <p class="amount">390 <span>€</span></p>
+            <p class="price-desc">Una página que convierte. Ideal para lanzamientos y campañas.</p>
+            <ul>
+              <li>Diseño a medida de 1 página</li>
+              <li>Responsive y SEO básico</li>
+              <li>Formulario de contacto</li>
+              <li>Entrega en 4–5 días</li>
+            </ul>
+            <a class="btn btn-ghost full" href="#contacto">Empezar</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <div class="badge">Más elegido</div>
+            <p class="tier">Web completa</p>
+            <p class="amount">890 <span>€</span></p>
+            <p class="price-desc">Tu negocio entero, bien contado. De 4 a 6 secciones.</p>
+            <ul>
+              <li>Diseño y desarrollo a medida</li>
+              <li>Hasta 6 páginas + blog</li>
+              <li>SEO técnico y analítica</li>
+              <li>Formación para editarla</li>
+              <li>Entrega en 7–10 días</li>
+            </ul>
+            <a class="btn btn-dark full" href="#contacto">Empezar</a>
+          </article>
+
+          <article class="price-card reveal">
+            <p class="tier">Tienda online</p>
+            <p class="amount">1.490 <span>€</span></p>
+            <p class="price-desc">E-commerce listo para vender desde el primer día.</p>
+            <ul>
+              <li>Catálogo y fichas de producto</li>
+              <li>Pagos y envíos configurados</li>
+              <li>Checkout optimizado</li>
+              <li>Formación de gestión</li>
+              <li>Entrega en 2–3 semanas</li>
+            </ul>
+            <a class="btn btn-ghost full" href="#contacto">Empezar</a>
+          </article>
+        </div>
+
+        <article class="care-plan reveal">
+          <div class="care-price">
+            <p class="tier">Página exprés</p>
+            <p class="amount">40 <span>€</span></p>
+            <p class="care-note">Pago único · 72 h</p>
+          </div>
+          <div class="care-body">
+            <p class="price-desc">Para tener presencia ya: una página de plantilla, clara y adaptable. Ideal para validar una idea o un negocio que empieza sin pagar de más. Si luego amplías, los 40 € se descuentan.</p>
+            <ul>
+              <li>1 página con hasta 4 secciones</li>
+              <li>Diseño de plantilla curada</li>
+              <li>Textos e imágenes que aportas tú</li>
+              <li>Formulario y botón de WhatsApp</li>
+              <li>Adaptada a móvil y SEO básico</li>
+              <li>1 ronda de cambios</li>
+              <li>Entrega en 72 h</li>
+              <li>Dominio y hosting aparte</li>
+            </ul>
+          </div>
+          <a class="btn btn-dark" href="#contacto">Empezar por 40 €</a>
+        </article>
+
+        <p class="diag-inline reveal">¿No sabes qué mejorar primero? <a href="#diagnostico">Haz el diagnóstico gratis →</a></p>
+      </div>
+    </section>
+
+    <!-- PRESUPUESTO -->
+    <section class="section" id="presupuesto">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker reveal">06 — Presupuesto orientativo</p>
+          <h2 class="reveal">Calcula tu <em>inversión</em>.</h2>
+          <p class="section-sub reveal">Una estimación en 10 segundos. El precio final lo confirmamos después de hablar; la página exprés sigue siendo 40 € cerrados.</p>
+        </div>
+        <div class="calc reveal">
+          <form class="calc-form" id="calcForm">
+            <fieldset>
+              <legend>¿Qué necesitas?</legend>
+              <label><input type="radio" name="pack" value="40" checked data-name="Página exprés"><span>Página exprés <b>40 €</b></span></label>
+              <label><input type="radio" name="pack" value="390" data-name="Landing"><span>Landing <b>390 €</b></span></label>
+              <label><input type="radio" name="pack" value="890" data-name="Web completa"><span>Web completa <b>890 €</b></span></label>
+              <label><input type="radio" name="pack" value="1490" data-name="Tienda online"><span>Tienda online <b>1.490 €</b></span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Extras opcionales</legend>
+              <label><input type="checkbox" name="extra" value="160" data-name="Segundo idioma"><span>Segundo idioma <b>+160 €</b></span></label>
+              <label><input type="checkbox" name="extra" value="120" data-name="Blog y entradas"><span>Blog y entradas <b>+120 €</b></span></label>
+              <label><input type="checkbox" name="extra" value="140" data-name="Reservas avanzadas"><span>Reservas o formularios avanzados <b>+140 €</b></span></label>
+              <label><input type="checkbox" name="extra" value="90" data-name="SEO inicial"><span>SEO y analítica inicial <b>+90 €</b></span></label>
+            </fieldset>
+          </form>
+          <aside class="calc-result" aria-live="polite">
+            <p class="calc-label">Estimación orientativa</p>
+            <p class="calc-price"><strong id="calcPrice">40 €</strong><span id="calcDetail">Página exprés</span></p>
+            <p class="calc-note" id="calcNote">Incluye diseño, desarrollo y una revisión. Dominio y alojamiento aparte.</p>
+            <a class="btn btn-accent full" id="calcWhats" href="https://wa.me/34622384475" target="_blank" rel="noopener">Pedir presupuesto real <span class="arrow">↗</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <p class="kicker reveal">07 — Preguntas</p>
+          <h2 class="reveal">Antes de<br><em>preguntar</em>.</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary>¿Cuánto tarda mi web?<span>+</span></summary>
+            <p>La página exprés, en 72 h; una landing, en 4–5 días laborables; una web completa, en 7–10. La fecha se fija antes de empezar y se mantiene.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye la página de 40 €?<span>+</span></summary>
+            <p>Una página de plantilla con hasta 4 secciones, formulario y WhatsApp, adaptada a móvil, SEO básico, 1 ronda de cambios y entrega en 72 h. Los textos e imágenes los aportas tú; dominio y hosting van aparte. Si luego amplías a una web a medida, se descuentan los 40 €.</p>
+          </details>
+          <details>
+            <summary>¿La web será mía?<span>+</span></summary>
+            <p>Sí. El dominio, el hosting y el código quedan a tu nombre desde el primer día. No te ato a ninguna plataforma.</p>
+          </details>
+          <details>
+            <summary>¿Puedo editar los textos yo?<span>+</span></summary>
+            <p>Sí. Entrego la web con un panel sencillo y una sesión de formación grabada para que cambies textos e imágenes sin ayuda.</p>
+          </details>
+          <details>
+            <summary>¿Trabajas con negocios fuera de España?<span>+</span></summary>
+            <p>Sí, trabajo en remoto con clientes en cualquier país. Las reuniones son por videollamada y el pago, por transferencia.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si no me gusta el diseño?<span>+</span></summary>
+            <p>Antes de programar ves una propuesta y hacemos dos rondas de cambios incluidas. No se avanza sin tu visto bueno.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNÓSTICO -->
+    <section class="section diagnostic" id="diagnostico">
+      <div class="wrap diag-grid">
+        <div class="diag-copy">
+          <p class="kicker reveal">08 — Diagnóstico gratis</p>
+          <h2 class="reveal">Tu web<br><em>¿suma o resta?</em></h2>
+          <p class="lead reveal">Responde 6 preguntas. En 30 segundos sabrás si tu web está frenando clientes y qué arreglar primero.</p>
+          <p class="diag-note reveal"><span class="dot"></span>Sin registro · Sin instalar nada · Resultado inmediato</p>
+        </div>
+
+        <div class="diag-card reveal">
+          <form class="diag-form" id="diagForm">
+            <div class="diag-top">
+              <p class="diag-count"><span id="diagCount">0</span> / 6 marcadas</p>
+              <p class="diag-lead">Marca lo que te pase.</p>
+            </div>
+            <label class="diag-item"><input type="checkbox" name="diag" value="1"><span>Tarda más de 3 segundos en cargar en el móvil.</span></label>
+            <label class="diag-item"><input type="checkbox" name="diag" value="1"><span>En móvil se ve pequeña, descuadrada o hay que hacer zoom.</span></label>
+            <label class="diag-item"><input type="checkbox" name="diag" value="1"><span>Un visitante nuevo no entiende qué ofreces en 5 segundos.</span></label>
+            <label class="diag-item"><input type="checkbox" name="diag" value="1"><span>No hay un botón claro para llamar, escribir o comprar.</span></label>
+            <label class="diag-item"><input type="checkbox" name="diag" value="1"><span>No apareces en Google al buscar tu servicio y tu ciudad.</span></label>
+            <label class="diag-item"><input type="checkbox" name="diag" value="1"><span>Hace más de un año que no actualizas la web.</span></label>
+            <button class="btn btn-dark full" type="submit">Ver mi resultado <span class="arrow">↗</span></button>
+          </form>
+
+          <div class="diag-result" id="diagResult" tabindex="-1" hidden aria-live="polite">
+            <p class="diag-score"><strong id="diagScore">0</strong><span>/ 6 problemas</span></p>
+            <h3 id="diagTitle"></h3>
+            <p id="diagText"></p>
+            <div class="diag-actions">
+              <a class="btn btn-accent full" id="diagWhats" href="https://wa.me/34622384475" target="_blank" rel="noopener">Enviar resultado por WhatsApp <span class="arrow">↗</span></a>
+              <button class="diag-reset" id="diagReset" type="button">Repetir diagnóstico</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="kicker reveal">09 — Contacto</p>
+          <h2 class="reveal">¿Empezamos<br>tu <em>web</em>?</h2>
+          <p class="lead reveal">Cuéntame qué necesitas. Te respondo en menos de 24 horas con una propuesta clara.</p>
+          <ul class="contact-list reveal">
+            <li><span>Email</span><a href="mailto:valverdegarcia.manuel@gmail.com">valverdegarcia.manuel@gmail.com</a></li>
+            <li><span>WhatsApp</span><a href="https://wa.me/34622384475" target="_blank" rel="noopener">+34 622 38 44 75</a></li>
+            <li><span>Ubicación</span><p>Madrid · Trabajo en remoto</p></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="contacto">
+          <p class="hp-field" aria-hidden="true"><label>No rellenar<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="field">
+            <label for="type">¿Qué necesitas?</label>
+            <select id="type" name="type">
+              <option>Página exprés 40 €</option>
+              <option>Landing page</option>
+              <option>Web completa</option>
+              <option>Tienda online</option>
+              <option>Rediseño</option>
+              <option>Otra cosa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Cuéntame un poco más</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tu proyecto, tu negocio, tu idea…" required></textarea>
+          </div>
+          <button class="btn btn-accent full" type="submit">Enviar mensaje <span class="arrow">↗</span></button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">Vértice<span>®</span></a>
+        <p>Diseño y desarrollo web para negocios que quieren crecer.</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Explorar</h4><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#precios">Precios</a></div>
+        <div><h4>Social</h4><a href="#" rel="noopener">Instagram</a><a href="#" rel="noopener">LinkedIn</a><a href="#" rel="noopener">GitHub</a></div>
+        <div><h4>Legal</h4><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> Vértice Studio. Hecho a mano, sin plantillas.</p>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Mini anuncios de ayuda -->
+  <div class="tips" id="tips" aria-live="polite"></div>
+
+  <!-- Asistente -->
+  <div class="assistant" id="assistant">
+    <section class="assistant-panel" id="assistantPanel" role="dialog" aria-label="Asistente de Vértice" aria-hidden="true" inert>
+      <header class="assistant-head">
+        <span class="assistant-avatar" aria-hidden="true">✳</span>
+        <div class="assistant-id">
+          <strong>Asistente Vértice</strong>
+          <span><i></i> En línea · respuesta inmediata</span>
+        </div>
+        <button class="assistant-close" id="assistantClose" type="button" aria-label="Cerrar asistente">×</button>
+      </header>
+      <div class="assistant-body" id="assistantBody"></div>
+      <div class="assistant-quick" id="assistantQuick"></div>
+      <form class="assistant-form" id="assistantForm">
+        <input id="assistantInput" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Escribe tu pregunta">
+        <button type="submit" aria-label="Enviar mensaje">↑</button>
+      </form>
+    </section>
+    <button class="assistant-launcher" id="assistantLauncher" type="button" aria-expanded="false" aria-controls="assistantPanel" aria-label="Abrir asistente">
+      <span class="assistant-ping" aria-hidden="true"></span>
+      <span class="assistant-star" aria-hidden="true">✳</span>
+      <span class="assistant-launcher-text">¿Te ayudo?</span>
+    </button>
+  </div>
+
+  <script src="assets/orb.js"></script>
+  <script src="assets/assistant.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
